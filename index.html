@@ -11,26 +11,43 @@
     background: #fff;
     color: #222;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.6;
   }
-  main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  header img { width: 8rem; height: auto; display: block; margin-bottom: 1.25rem; }
-  h1 { font-size: 1.8rem; font-weight: normal; line-height: 1.2; margin: 0 0 .5rem; }
-  .afiliacion, .detalle, footer { color: #666; }
-  .afiliacion { margin: 0; font-size: .95rem; }
-  .presentacion { margin: 1.75rem 0 0; }
-  section { margin-top: 2.25rem; }
-  h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
-  ul { margin: 0; padding-left: 1.2rem; }
-  li { margin-bottom: .4rem; }
-  .detalle { font-size: .95rem; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
   a { color: #1a4f8a; }
-  footer { margin-top: 3rem; font-size: .85rem; }
-  @media (max-width: 560px) {
-    body { font-size: 17px; }
+  .gris { color: #666; }
+
+  /* Cabecera: foto a la izquierda, nombre y cargos a la derecha */
+  header { display: grid; grid-template-columns: 8rem 1fr; gap: 1.75rem; align-items: center; }
+  header img { width: 100%; height: auto; display: block; }
+  h1 { font-size: 1.9rem; font-weight: normal; line-height: 1.2; margin: 0 0 .6rem; }
+  .cargos { margin: 0; padding: 0; list-style: none; font-size: .95rem; }
+  .cargos li { margin-bottom: .35rem; }
+
+  /* Cada sección: título a la izquierda, contenido a la derecha */
+  section {
+    display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem;
+    border-top: 1px solid #e3e3e3; padding: 1.5rem 0;
+  }
+  section:first-of-type { margin-top: 2.5rem; }
+  h2 { font-size: 1rem; margin: 0; }
+  section p { margin: 0 0 .6rem; }
+  section p:last-child { margin-bottom: 0; }
+  ul.lista { margin: 0; padding: 0; list-style: none; }
+  ul.lista li { margin-bottom: .7rem; }
+  ul.lista li:last-child { margin-bottom: 0; }
+  .detalle { display: block; color: #666; font-size: .92rem; }
+  .nota { margin-top: .9rem !important; }
+
+  footer { border-top: 1px solid #e3e3e3; padding-top: 1rem; color: #666; font-size: .85rem; }
+
+  @media (max-width: 600px) {
     main { padding-top: 2rem; }
+    header { grid-template-columns: 1fr; gap: 1.1rem; }
+    header img { width: 8rem; }
     h1 { font-size: 1.6rem; }
+    section { grid-template-columns: 1fr; gap: .6rem; }
   }
 </style>
 </head>
@@ -41,32 +58,24 @@
     <img src="foto.jpg" alt="Retrato de Ernesto Dagnino Varas">
     <div>
       <h1>Ernesto Dagnino Varas</h1>
-      <p class="afiliacion">
-        Docente de la Maestría en Relaciones Laborales, Pontificia Universidad Católica del Perú<br>
-        Abogado de la Oficina de Asesoría Jurídica y Oficial de Mejora de la Calidad Regulatoria, Superintendencia Nacional de Fiscalización Laboral (SUNAFIL)
-      </p>
+      <ul class="cargos gris">
+        <li>Docente de la Maestría en Relaciones Laborales, Pontificia Universidad Católica del Perú</li>
+        <li>Abogado de la Oficina de Asesoría Jurídica y Oficial de Mejora de la Calidad Regulatoria, Superintendencia Nacional de Fiscalización Laboral (SUNAFIL)</li>
+      </ul>
     </div>
   </header>
 
-  <p class="presentacion">
-    Soy abogado especializado en derecho laboral, políticas públicas y gestión pública.
-    He trabajado en el sector público, en la docencia universitaria de posgrado y con organismos internacionales como la OIT.
-    En mi doctorado en la Universidad Complutense de Madrid estudio cómo el derecho del trabajo y el mercado de trabajo se adaptan a las nuevas tecnologías.
-  </p>
-
   <section>
-    <h2>Formación</h2>
-    <ul>
-      <li>Doctorando en Derecho, Universidad Complutense de Madrid</li>
-      <li>Máster en Economía Laboral Aplicada para el Desarrollo, Universidad de Turín – Centro Internacional de Formación de la OIT <span class="detalle">— 2020</span></li>
-      <li>Máster en Estudios de Desarrollo, Graduate Institute of International and Development Studies, Ginebra <span class="detalle">— 2014</span></li>
-      <li>Abogado, Pontificia Universidad Católica del Perú <span class="detalle">— 2011</span></li>
-    </ul>
+    <h2>Presentación</h2>
+    <div>
+      <p>Soy abogado especializado en derecho laboral, políticas públicas y gestión pública. He trabajado en el sector público, en la docencia universitaria de posgrado y con organismos internacionales como la OIT.</p>
+      <p>En mi doctorado en la Universidad Complutense de Madrid estudio cómo el derecho del trabajo y el mercado de trabajo se adaptan a las nuevas tecnologías.</p>
+    </div>
   </section>
 
   <section>
-    <h2>Líneas de investigación</h2>
-    <ul>
+    <h2>Investigación</h2>
+    <ul class="lista">
       <li>Plataformas digitales y derecho del trabajo</li>
       <li>Adaptación del derecho del trabajo y del mercado de trabajo a las nuevas tecnologías</li>
       <li>Inspección del trabajo y cumplimiento de la normativa laboral</li>
@@ -77,22 +86,34 @@
 
   <section>
     <h2>Publicaciones y ponencias</h2>
-    <ul>
+    <ul class="lista">
       <li>
-        <a href="https://revistas.fcu.edu.uy/index.php/cradtss/es/article/view/5942/5348">«La transformación de la subordinación jurídica ante el desarrollo tecnológico. El caso de los riders en España»</a>.
+        <a href="https://revistas.fcu.edu.uy/index.php/cradtss/es/article/view/5942/5348">«La transformación de la subordinación jurídica ante el desarrollo tecnológico. El caso de los riders en España»</a>
         <span class="detalle">Ponencia en el XIII Congreso Regional Americano de Derecho del Trabajo y de la Seguridad Social, Montevideo, Uruguay.</span>
       </li>
     </ul>
   </section>
 
   <section>
-    <h2>Cursos que dicto</h2>
-    <ul>
-      <li>Políticas Laborales <span class="detalle">— Escuela de Posgrado, PUCP</span></li>
-      <li>Seminario sobre Empleo <span class="detalle">— Escuela de Posgrado, PUCP</span></li>
-      <li>Seminario de Tesis 2 <span class="detalle">— Escuela de Posgrado, PUCP</span></li>
+    <h2>Docencia</h2>
+    <div>
+      <ul class="lista">
+        <li>Políticas Laborales <span class="detalle">Escuela de Posgrado, PUCP</span></li>
+        <li>Seminario sobre Empleo <span class="detalle">Escuela de Posgrado, PUCP</span></li>
+        <li>Seminario de Tesis 2 <span class="detalle">Escuela de Posgrado, PUCP</span></li>
+      </ul>
+      <p class="gris nota">También asesoro tesis de maestría en políticas públicas, gestión pública y relaciones laborales.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Formación</h2>
+    <ul class="lista">
+      <li>Doctorando en Derecho <span class="detalle">Universidad Complutense de Madrid</span></li>
+      <li>Máster en Economía Laboral Aplicada para el Desarrollo <span class="detalle">Universidad de Turín – Centro Internacional de Formación de la OIT, 2020</span></li>
+      <li>Máster en Estudios de Desarrollo <span class="detalle">Graduate Institute of International and Development Studies, Ginebra, 2014</span></li>
+      <li>Abogado <span class="detalle">Pontificia Universidad Católica del Perú, 2011</span></li>
     </ul>
-    <p class="detalle">También asesoro tesis de maestría en políticas públicas, gestión pública y relaciones laborales.</p>
   </section>
 
   <section>
