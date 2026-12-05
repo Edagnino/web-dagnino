@@ -4,192 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ernesto Dagnino Varas</title>
-<meta name="description" content="Abogado laboralista. Docente de posgrado en la Pontificia Universidad Católica del Perú. Derecho del trabajo, plataformas digitales y políticas laborales.">
+<meta name="description" content="Abogado laboralista. Docente de posgrado en la Pontificia Universidad Católica del Perú.">
 <style>
   :root {
-    --tinta: #1a1a1a;
-    --suave: #5c5c5c;
-    --linea: #d9d9d9;
-    --fondo: #ffffff;
-    --enlace: #253551;
+    --tinta: #1c2430;
+    --suave: #5a6472;
+    --linea: #dfe3e8;
+    --fondo: #fbfbf9;
+    --acento: #1f4e79;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--fondo);
     color: var(--tinta);
-    font-family: "EB Garamond", Garamond, "Adobe Garamond Pro", "Hoefler Text", "Baskerville", Georgia, serif;
-    font-size: 17px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  header {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--linea);
+  }
+  header img {
+    width: 9.5rem;
+    height: 9.5rem;
+    object-fit: cover;
+    object-position: 50% 18%;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .4rem; font-weight: normal; }
+  .afiliacion {
+    margin: 0;
+    color: var(--suave);
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .95rem;
     line-height: 1.5;
   }
-  a { color: var(--enlace); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-  a:hover { text-decoration-thickness: 2px; }
-
-  /* Cabecera */
-  .cabecera { text-align: center; padding: 2.2rem 1rem 0; }
-  .nombre {
-    font-size: 2.1rem; font-weight: 400; letter-spacing: .02em; margin: 0;
-    color: var(--tinta); text-decoration: none;
-  }
-  nav { margin-top: .35rem; display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 1.4rem; font-size: 1.02rem; }
-  nav a { color: var(--tinta); text-decoration: none; padding-bottom: 1px; }
-  nav a:hover, nav a.activo { border-bottom: 1px solid var(--tinta); }
-
-  /* Presentación */
-  .intro {
-    max-width: 46rem; margin: 2.4rem auto 0; padding: 0 1.25rem;
-    display: grid; grid-template-columns: 15rem 1fr; gap: 2.2rem; align-items: start;
-  }
-  .intro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; display: block; }
-  .intro p { margin: 0 0 .9rem; }
-  .cargos { color: var(--suave); font-size: .95rem; }
-
-  /* Tres columnas */
-  .columnas {
-    max-width: 68rem; margin: 3.2rem auto 0; padding: 0 1.25rem;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem;
-  }
+  .presentacion { margin: 2rem 0 0; font-size: 1.1rem; }
+  section { margin-top: 2.75rem; }
   h2 {
-    font-size: 1rem; font-weight: 700; text-align: center; margin: 0 0 1rem;
-    text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin: 0 0 1rem;
   }
-  h3 { font-size: 1rem; font-weight: 700; text-align: center; margin: 1.6rem 0 .8rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  ol, ul { margin: 0; padding-left: 1.3rem; }
-  li { margin-bottom: 1rem; }
-  .titulo { font-weight: 700; }
-  .medio { font-style: italic; }
-  .resumen { list-style: none; padding-left: 0; margin-top: .3rem; font-size: .95rem; }
-  .resumen li { margin: 0; padding-left: .9rem; text-indent: -.9rem; }
-  .resumen li::before { content: "• "; }
-  .simple li { margin-bottom: .45rem; }
-  .nota { color: var(--suave); font-size: .95rem; }
-
+  ul { margin: 0; padding-left: 1.2rem; }
+  li { margin-bottom: .5rem; }
+  .detalle { color: var(--suave); font-size: .95rem; }
+  a { color: var(--acento); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
   footer {
-    max-width: 68rem; margin: 3rem auto 0; padding: 1.2rem 1.25rem 2.5rem;
-    border-top: 1px solid var(--linea); text-align: center; color: var(--suave); font-size: .95rem;
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+    color: var(--suave);
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .8rem;
   }
-  footer p { margin: .2rem 0; }
-
-  @media (max-width: 900px) {
-    .columnas { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 620px) {
+  @media (max-width: 560px) {
     body { font-size: 17px; }
-    .nombre { font-size: 1.8rem; }
-    .intro { grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.6rem; }
-    .intro img { max-width: 13rem; margin: 0 auto; }
-    .columnas { grid-template-columns: 1fr; gap: 1.8rem; margin-top: 2.2rem; }
+    main { padding-top: 2rem; }
+    header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    header img { width: 7.5rem; height: 7.5rem; }
+    h1 { font-size: 1.7rem; }
   }
 </style>
 </head>
 <body>
-
-<header class="cabecera">
-  <a class="nombre" href="./">Ernesto Dagnino Varas</a>
-  <nav aria-label="Secciones">
-    <a href="#investigacion" class="activo">Investigación</a>
-    <a href="#docencia">Docencia</a>
-    <a href="#lecturas">Lecturas</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</header>
-
 <main>
 
-  <section class="intro" aria-label="Presentación">
+  <header>
     <img src="foto.jpg" alt="Retrato de Ernesto Dagnino Varas">
     <div>
-      <p>
-        Soy abogado especializado en derecho laboral, políticas públicas y gestión pública.
-        He trabajado en el sector público, en la docencia universitaria de posgrado y con organismos internacionales como la OIT.
-      </p>
-      <p>
-        En mi doctorado en la Universidad Complutense de Madrid estudio cómo el derecho del trabajo y el mercado de trabajo se adaptan a las nuevas tecnologías, en particular al trabajo en plataformas digitales.
-      </p>
-      <p class="cargos">
-        Docente de la Maestría en Relaciones Laborales, Pontificia Universidad Católica del Perú.<br>
-        Abogado de la Oficina de Asesoría Jurídica y Oficial de Mejora de la Calidad Regulatoria, Superintendencia Nacional de Fiscalización Laboral (SUNAFIL).
+      <h1>Ernesto Dagnino Varas</h1>
+      <p class="afiliacion">
+        Docente de la Maestría en Relaciones Laborales, Pontificia Universidad Católica del Perú<br>
+        Abogado de la Oficina de Asesoría Jurídica y Oficial de Mejora de la Calidad Regulatoria, Superintendencia Nacional de Fiscalización Laboral (SUNAFIL)
       </p>
     </div>
+  </header>
+
+  <p class="presentacion">
+    Soy abogado especializado en derecho laboral, políticas públicas y gestión pública.
+    He trabajado en el sector público, en la docencia universitaria de posgrado y con organismos internacionales como la OIT.
+    En mi doctorado en la Universidad Complutense de Madrid estudio cómo el derecho del trabajo y el mercado de trabajo se adaptan a las nuevas tecnologías.
+  </p>
+
+  <section>
+    <h2>Formación</h2>
+    <ul>
+      <li>Doctorando en Derecho, Universidad Complutense de Madrid</li>
+      <li>Máster en Economía Laboral Aplicada para el Desarrollo, Universidad de Turín – Centro Internacional de Formación de la OIT <span class="detalle">— 2020</span></li>
+      <li>Máster en Estudios de Desarrollo, Graduate Institute of International and Development Studies, Ginebra <span class="detalle">— 2014</span></li>
+      <li>Abogado, Pontificia Universidad Católica del Perú <span class="detalle">— 2011</span></li>
+    </ul>
   </section>
 
-  <div class="columnas">
+  <section>
+    <h2>Líneas de investigación</h2>
+    <ul>
+      <li>Plataformas digitales y derecho del trabajo</li>
+      <li>Adaptación del derecho del trabajo y del mercado de trabajo a las nuevas tecnologías</li>
+      <li>Inspección del trabajo y cumplimiento de la normativa laboral</li>
+      <li>Políticas laborales y de empleo</li>
+      <li>Mejora de la calidad regulatoria y análisis de impacto regulatorio</li>
+    </ul>
+  </section>
 
-    <section id="investigacion">
-      <h2>Publicaciones y ponencias</h2>
-      <ol>
-        <li>
-          <span class="titulo">«La transformación de la subordinación jurídica ante el desarrollo tecnológico. El caso de los riders en España»</span>
-          <br><span class="medio">XIII Congreso Regional Americano de Derecho del Trabajo y de la Seguridad Social</span>, Montevideo, 2025.
-          <a href="https://revistas.fcu.edu.uy/index.php/cradtss/es/article/view/5942">[artículo]</a>
-          <ul class="resumen">
-            <li>Analiza cómo evoluciona el concepto de subordinación jurídica con la incorporación de nuevas tecnologías y las nuevas formas de empleo, como el trabajo en plataformas de reparto.</li>
-          </ul>
-        </li>
-      </ol>
+  <section>
+    <h2>Publicaciones y ponencias</h2>
+    <ul>
+      <li>
+        <a href="https://revistas.fcu.edu.uy/index.php/cradtss/es/article/view/5942">«La transformación de la subordinación jurídica ante el desarrollo tecnológico. El caso de los riders en España»</a>.
+        <span class="detalle">Ponencia en el XIII Congreso Regional Americano de Derecho del Trabajo y de la Seguridad Social, Montevideo, Uruguay, 2025.</span>
+      </li>
+    </ul>
+  </section>
 
-      <h3>Líneas de investigación</h3>
-      <ul class="simple">
-        <li>Plataformas digitales y derecho del trabajo</li>
-        <li>Adaptación del derecho del trabajo y del mercado de trabajo a las nuevas tecnologías</li>
-        <li>Inspección del trabajo y cumplimiento de la normativa laboral</li>
-        <li>Políticas laborales y de empleo</li>
-        <li>Mejora de la calidad regulatoria y análisis de impacto regulatorio</li>
-      </ul>
-    </section>
+  <section>
+    <h2>Docencia</h2>
+    <p><b>Materiales de clase</b></p>
+    <ul>
+      <li>
+        <a href="curso/clase9.html">La presunción de laboralidad en el trabajo en plataformas</a>
+        <span class="detalle">— Políticas Laborales, clase 9. Incluye un simulador de la presunción de la propuesta de directiva europea.</span>
+      </li>
+    </ul>
+    <p><b>Cursos que dicto</b></p>
+    <ul>
+      <li>Políticas Laborales <span class="detalle">— Escuela de Posgrado, PUCP</span></li>
+      <li>Seminario sobre Empleo <span class="detalle">— Escuela de Posgrado, PUCP</span></li>
+      <li>Seminario de Tesis 2 <span class="detalle">— Escuela de Posgrado, PUCP</span></li>
+    </ul>
+    <p class="detalle">También asesoro tesis de maestría en políticas públicas, gestión pública y relaciones laborales.</p>
+  </section>
 
-    <section id="docencia">
-      <h2>Docencia</h2>
-      <ol>
-        <li>
-          <span class="titulo">«La presunción de laboralidad en el trabajo en plataformas»</span>
-          <br><span class="medio">Políticas Laborales, clase 9</span>.
-          <a href="curso/clase9.html">[clase]</a>
-          <ul class="resumen">
-            <li>Del caso Glovo a la directiva europea, con un simulador de la presunción de la propuesta de 2021.</li>
-          </ul>
-        </li>
-      </ol>
+  <section>
+    <h2>Lecturas</h2>
+    <ul>
+      <li>
+        <a href="lecturas/matriz.html">Matriz de literatura: futuro del trabajo, nuevas tecnologías y plataformas digitales</a>
+        <span class="detalle">— 36 textos con pregunta, método, hallazgo y cita de cada uno. Se puede ordenar y filtrar.</span>
+      </li>
+    </ul>
+  </section>
 
-      <h3>Cursos que dicto</h3>
-      <ul class="simple">
-        <li>Políticas Laborales <span class="nota">— Escuela de Posgrado, PUCP</span></li>
-        <li>Seminario sobre Empleo <span class="nota">— Escuela de Posgrado, PUCP</span></li>
-        <li>Seminario de Tesis 2 <span class="nota">— Escuela de Posgrado, PUCP</span></li>
-      </ul>
-      <p class="nota">También asesoro tesis de maestría en políticas públicas, gestión pública y relaciones laborales.</p>
-    </section>
+  <section>
+    <h2>Contacto</h2>
+    <p><a href="mailto:fedagnino@pucp.pe">fedagnino@pucp.pe</a></p>
+  </section>
 
-    <section id="lecturas">
-      <h2>Lecturas</h2>
-      <ol>
-        <li>
-          <span class="titulo">Matriz de literatura: futuro del trabajo, nuevas tecnologías y plataformas digitales</span>
-          <a href="lecturas/matriz.html">[matriz]</a>
-          <a href="lecturas/matriz.csv">[csv]</a>
-          <ul class="resumen">
-            <li>36 textos —doctrina, informes, normas y sentencias— con pregunta, método, hallazgo y una cita de cada uno. Se puede ordenar y filtrar.</li>
-          </ul>
-        </li>
-      </ol>
+  <footer>Actualizado en diciembre de 2026.</footer>
 
-      <h3>Formación</h3>
-      <ul class="simple">
-        <li>Doctorando en Derecho, Universidad Complutense de Madrid</li>
-        <li>Máster en Economía Laboral Aplicada para el Desarrollo, Universidad de Turín – Centro Internacional de Formación de la OIT, 2020</li>
-        <li>Máster en Estudios de Desarrollo, Graduate Institute of International and Development Studies, Ginebra, 2014</li>
-        <li>Abogado, Pontificia Universidad Católica del Perú, 2011</li>
-      </ul>
-    </section>
-
-  </div>
 </main>
-
-<footer id="contacto">
-  <p><a href="mailto:fedagnino@pucp.pe">fedagnino@pucp.pe</a></p>
-  <p>Actualizado en diciembre de 2026.</p>
-</footer>
-
 </body>
 </html>
