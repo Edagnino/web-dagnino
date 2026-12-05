@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presunción de laboralidad en plataformas — Políticas Laborales</title>
+<meta name="description" content="Clase 9 de Políticas Laborales (Políticas laborales y nuevas tecnologías): la presunción de laboralidad de la propuesta de directiva europea sobre trabajo en plataformas (2021).">
+<style>
+  :root {
+    --tinta: #1c2430;
+    --suave: #5a6472;
+    --linea: #dfe3e8;
+    --fondo: #fbfbf9;
+    --panel: #ffffff;
+    --acento: #1f4e79;
+    --vacio: #eef1f4;
+    --cumple: #1f4e79;
+    --aut: #2e7d5b;
+    --lab: #a33b3b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .volver { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .85rem; }
+  .curso {
+    margin: 2rem 0 .3rem;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acento);
+  }
+  .unidad { margin: 0 0 .6rem; color: var(--suave); font-size: 1.05rem; font-style: italic; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1.5rem; font-weight: normal; }
+  h2 {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--acento); margin: 2.75rem 0 1rem;
+  }
+  a { color: var(--acento); text-underline-offset: 3px; }
+
+  /* Simulador */
+  .sim {
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    padding: 1.25rem;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .95rem;
+    line-height: 1.45;
+  }
+  .resultado { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+  .cifra { font-size: 2.6rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+  .cifra small { font-size: 1.1rem; font-weight: 500; color: var(--suave); }
+  .veredicto { font-weight: 600; }
+  .consecuencia { color: var(--suave); font-size: .88rem; }
+
+  .medidor { position: relative; margin: 1.3rem 0 .3rem; }
+  .celdas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .celda {
+    height: 34px; border-radius: 4px; background: var(--vacio);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: .85rem; color: var(--suave);
+    transition: background .2s ease, color .2s ease;
+  }
+  .celda.on { background: var(--cumple); color: #fff; }
+  .umbral {
+    position: absolute; top: -8px; bottom: -8px; width: 0;
+    left: calc(40% - 0px); border-left: 2px dashed var(--lab);
+  }
+  .umbral-txt { font-size: .75rem; color: var(--lab); margin: .55rem 0 0 calc(40% - 0px); padding-left: .4rem; }
+
+  .criterios { margin-top: 1.4rem; display: grid; gap: .6rem; }
+  .criterio {
+    display: grid; grid-template-columns: auto 1fr; gap: .2rem .75rem; align-items: start;
+    padding: .75rem .85rem; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .criterio:hover { border-color: #b9c6d3; }
+  .criterio.on { border-color: var(--cumple); background: #f3f6fa; }
+  .criterio input { width: 1.15rem; height: 1.15rem; margin: .15rem 0 0; accent-color: var(--cumple); }
+  .criterio b { display: block; }
+  .criterio small { grid-column: 2; color: var(--suave); }
+  .letra { color: var(--acento); }
+
+  .botones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+  button {
+    font: inherit; font-size: .9rem; cursor: pointer;
+    padding: .6rem .9rem; border-radius: 6px;
+    border: 1px solid var(--acento); background: #fff; color: var(--acento);
+  }
+  button:hover { background: #eef3f8; }
+  button.secundario { border-color: var(--linea); color: var(--suave); }
+  .aviso { margin-top: 1rem; font-size: .8rem; color: var(--suave); }
+  ol li { margin-bottom: .8rem; }
+  .caso { background: var(--panel); border-left: 4px solid var(--acento); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .caso p { margin: 0 0 .7rem; }
+  .caso .detalle { margin: 0; color: var(--suave); font-size: .8rem; }
+  h3#simulador { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .95rem; margin: 2rem 0 .8rem; }
+  .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  html { scroll-behavior: smooth; }
+  .indice { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .85rem; margin: 0 0 1rem; padding: .8rem 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  h4 { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .9rem; margin: 0 0 .5rem; color: var(--acento); }
+  .capas { display: grid; grid-template-columns: 200px 1fr; gap: 1.25rem; align-items: center; margin: 1rem 0; }
+  .capas svg { width: 100%; height: auto; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--tinta); }
+  .capas p { margin: 0 0 .5rem; }
+  .capas ul, .comparacion ul, .indicios ul { margin: 0; padding-left: 1.1rem; }
+  .capas li, .comparacion li, .indicios li { margin-bottom: .35rem; }
+  .comparacion, .indicios { display: grid; gap: .75rem; margin: 1rem 0; font-size: .95rem; line-height: 1.5; }
+  .comparacion { grid-template-columns: 1fr 1fr; }
+  .indicios { grid-template-columns: repeat(3, 1fr); font-size: .9rem; }
+  .comparacion > div, .indicios > div { background: var(--panel); border: 1px solid var(--linea); border-radius: 8px; padding: .9rem 1rem; }
+  .indicios .nuevos { border-color: var(--lab); }
+  .indicios .nuevos h4 { color: var(--lab); }
+  .tipos { width: 100%; border-collapse: collapse; margin: 1rem 0 .3rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .88rem; line-height: 1.4; }
+  .tipos th { text-align: left; color: var(--suave); font-weight: 600; border-bottom: 2px solid var(--linea); padding: .5rem .5rem .5rem 0; }
+  .tipos td { border-bottom: 1px solid var(--linea); padding: .55rem .5rem .55rem 0; vertical-align: top; }
+  .tipos th, .tipos td { overflow-wrap: anywhere; hyphens: auto; }
+  .tipos tr.foco td { background: #f3f6fa; font-weight: 600; }
+  .nota-tabla { font-size: .8rem; color: var(--suave); margin: 0 0 1rem; }
+  h3 {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .95rem; margin: 1.4rem 0 .6rem;
+  }
+  .lecturas li { margin-bottom: 1.1rem; }
+  .lecturas .detalle { display: block; color: var(--suave); font-size: .92rem; }
+  .lecturas a { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .85rem; }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linea);
+    color: var(--suave); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .8rem;
+  }
+  @media (max-width: 760px) { .indicios { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    h1 { font-size: 1.6rem; }
+    .sim { padding: 1rem; }
+    .cifra { font-size: 2.2rem; }
+    .botones button { flex: 1 1 100%; }
+    .capas { grid-template-columns: 1fr; }
+    .capas svg { max-width: 200px; }
+    .comparacion, .indicios { grid-template-columns: 1fr; }
+    .tipos { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <a class="volver" href="../index.html">← Ernesto Dagnino Varas</a>
+
+  <p class="curso">Políticas Laborales · Clase 9</p>
+  <p class="unidad">Políticas laborales y nuevas tecnologías. Regulación del trabajo en plataformas digitales</p>
+  <h1>La presunción de laboralidad en el trabajo en plataformas</h1>
+
+  <nav class="indice sans" aria-label="Contenido de la clase">
+    <a href="#caso">1. Un caso</a>
+    <a href="#contexto">2. Contexto</a>
+    <a href="#problema">3. El problema</a>
+    <a href="#jueces">4. Respuesta judicial</a>
+    <a href="#presuncion">5. Respuesta europea</a>
+    <a href="#cierre">6. Lo que quedó en 2024</a>
+    <a href="#preguntas">7. Preguntas</a>
+    <a href="#lecturas">8. Lecturas</a>
+  </nav>
+
+  <h2 id="caso">1. Un caso para empezar</h2>
+
+  <div class="caso">
+    <p>
+      Lucía reparte comida en bicicleta con una aplicación. Nadie le fija horario: se conecta cuando quiere y puede rechazar pedidos. La bicicleta y el celular son suyos. Pero la aplicación le asigna los pedidos, le dice cuánto cobrará por cada uno y la puntúa. Si rechaza muchos o se conecta poco, su puntuación baja y deja de recibir las mejores franjas horarias.
+    </p>
+    <p class="pregunta-caso"><strong>¿Es Lucía trabajadora de la plataforma, o una repartidora independiente que usa una aplicación para encontrar clientes?</strong></p>
+    <p class="detalle sans">Caso hipotético, construido para la clase. Vuelva a él al final.</p>
+  </div>
+
+  <h2 id="contexto">2. Contexto: de la economía digital al trabajo en plataformas</h2>
+
+  <p>
+    El derecho del trabajo nació para ordenar el trabajo asalariado de la revolución industrial, y lo hizo alrededor de una idea: la <em>subordinación</em>. Quien trabaja bajo las órdenes de otro, en su centro de trabajo y en su horario, merece protección. La cuarta revolución industrial, con algoritmos, big data, teléfonos inteligentes y plataformas digitales, pone a prueba esa idea. La Comisión Mundial sobre el Futuro del Trabajo de la OIT lo advirtió en 2019: las plataformas pueden recrear prácticas laborales del siglo XIX.
+  </p>
+
+  <h3>La economía digital, por capas</h3>
+  <div class="capas">
+    <svg viewBox="0 0 220 220" role="img" aria-label="Cuatro círculos concéntricos: núcleo, sentido estricto, sentido amplio y sociedad digital">
+      <circle cx="110" cy="110" r="104" fill="#eef3f8" stroke="#c9d6e3"/>
+      <circle cx="110" cy="122" r="80" fill="#dbe6f1" stroke="#b6c9dc"/>
+      <circle cx="110" cy="134" r="56" fill="#b8cee4" stroke="#93b1cf"/>
+      <circle cx="110" cy="146" r="30" fill="#1f4e79"/>
+      <text x="110" y="30" text-anchor="middle">Sociedad digital</text>
+      <text x="110" y="58" text-anchor="middle">Amplia</text>
+      <text x="110" y="96" text-anchor="middle" font-weight="600">Estricta</text>
+      <text x="110" y="150" text-anchor="middle" fill="#fff" font-weight="600">Núcleo</text>
+    </svg>
+    <div>
+      <p>La OCDE (2020) describe la economía digital como círculos concéntricos.</p>
+      <ul>
+        <li><b>Núcleo:</b> quienes producen tecnología: procesadores, teléfonos, software, internet.</li>
+        <li><b>Sentido estricto:</b> negocios que dependen por completo de la tecnología digital para existir. <strong>Aquí están las plataformas digitales de trabajo.</strong></li>
+        <li><b>Sentido amplio:</b> empresas tradicionales potenciadas por lo digital.</li>
+        <li><b>Sociedad digital:</b> actividades digitales que no son económicas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>¿Colaborativa o bajo demanda?</h3>
+  <p>
+    Se habla indistintamente de economía colaborativa, <em>gig economy</em> o economía bajo demanda, pero no son lo mismo, y la diferencia importa para el derecho del trabajo.
+  </p>
+  <div class="comparacion">
+    <div>
+      <h4>Economía colaborativa</h4>
+      <ul>
+        <li>Particulares comparten bienes infrautilizados, por poco tiempo y sin ánimo de lucro (<em>peer to peer</em>).</li>
+        <li>Las valoraciones dan confianza entre desconocidos.</li>
+        <li>La plataforma es una mera intermediaria.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Economía bajo demanda</h4>
+      <ul>
+        <li>Se ofrecen servicios de corta duración, a pedido e inmediatos.</li>
+        <li>Usa los mismos mecanismos de confianza, pero el fin es el lucro de la plataforma y de quien presta el servicio.</li>
+        <li>No hay bienes compartidos: el servicio existe porque alguien lo pide.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Cuatro tipos de plataformas</h3>
+  <table class="tipos">
+    <thead><tr><th>Tipo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Intercambio, venta o alquiler</td><td>Intermedia entre particulares</td><td>Airbnb, BlaBlaCar</td></tr>
+      <tr><td>Servicios profesionales</td><td>Conecta profesionales con clientes</td><td>Upwork</td></tr>
+      <tr><td>Externalización de tareas (<em>crowdsourcing</em>)</td><td>Reparte microtareas en línea a una multitud</td><td>Amazon Mechanical Turk</td></tr>
+      <tr class="foco"><td>Trabajo a demanda</td><td>Transporte de personas, reparto de comida y paquetes</td><td>Uber, Rappi</td></tr>
+    </tbody>
+  </table>
+  <p class="nota-tabla sans">Esta clase se centra en la última fila: el reparto a demanda, donde trabaja Lucía.</p>
+
+  <h2 id="problema">3. El problema: ¿intermediaria o empleadora?</h2>
+  <p>
+    La pregunta de fondo es si la plataforma de reparto se limita a intermediar o si presta ella misma el servicio de reparto. Si fuera lo segundo, el repartidor sería su trabajador. El problema es que los indicios clásicos de laboralidad casi no aparecen, y los de autonomía sí.
+  </p>
+  <div class="indicios">
+    <div>
+      <h4>Indicios clásicos de laboralidad</h4>
+      <ul>
+        <li>Exclusividad con una empresa</li>
+        <li>Trabajo en su centro de trabajo</li>
+        <li>Horario y jornada impuestos</li>
+        <li>Órdenes del empresario</li>
+        <li>Retribución fija y periódica</li>
+        <li>Afiliación como dependiente</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Indicios de autonomía que alega la plataforma</h4>
+      <ul>
+        <li>Puede rechazar pedidos</li>
+        <li>Elige su horario</li>
+        <li>Puede trabajar para varias plataformas</li>
+        <li>Puede delegar en otra persona</li>
+        <li>Nadie lo fiscaliza en persona</li>
+        <li>Aporta su moto y su celular</li>
+        <li>Asume gasolina, datos y pérdidas</li>
+      </ul>
+    </div>
+    <div class="nuevos">
+      <h4>Nuevos indicios de laboralidad</h4>
+      <ul>
+        <li><b>Puntuación</b> por los clientes, con premios y castigos que anulan en la práctica la libertad de rechazar pedidos y de elegir horario</li>
+        <li><b>Geolocalización</b> por GPS</li>
+        <li><b>Instrucciones</b> sobre cómo entregar y tratar al cliente</li>
+        <li><b>Gestión algorítmica</b> del trabajo</li>
+      </ul>
+    </div>
+  </div>
+  <p>
+    Los nuevos indicios muestran que la dirección del trabajo no ha desaparecido: ha pasado del supervisor al algoritmo. Quedan abiertas preguntas de fondo. ¿Sigue siendo la subordinación el criterio adecuado para delimitar quién merece protección? ¿Debería el derecho del trabajo proteger también a ciertos trabajadores independientes? ¿Qué régimen es el adecuado para esta nueva modalidad de trabajo?
+  </p>
+
+  <h2 id="jueces">4. La respuesta judicial: el caso Glovo</h2>
+
+  <p>
+    Los tribunales españoles fueron de los primeros en enfrentar la pregunta a gran escala. En septiembre de 2020, el Pleno de la Sala de lo Social del Tribunal Supremo resolvió que un repartidor de Glovo era trabajador por cuenta ajena. El Tribunal no se dejó llevar por la libertad de horario ni por la propiedad de la moto y el móvil, y razonó con los nuevos indicios:
+  </p>
+  <ul>
+    <li>Glovo no era una mera intermediaria: prestaba un servicio de recadería y fijaba sus condiciones esenciales, incluido el precio.</li>
+    <li>El medio de producción esencial no era la moto ni el teléfono, sino la plataforma, sin la cual el repartidor no podía trabajar.</li>
+    <li>El sistema de puntuación condicionaba el acceso a los pedidos y las franjas horarias. La libertad de elegir era, en la práctica, limitada.</li>
+    <li>La geolocalización permitía controlar en tiempo real cómo se ejecutaba el servicio.</li>
+  </ul>
+  <p>
+    El legislador español fue un paso más allá. Con la llamada Ley Rider (Ley 12/2021) incorporó al Estatuto de los Trabajadores una presunción de laboralidad para el reparto mediante plataformas que organizan, dirigen y controlan el trabajo a través de la gestión algorítmica. También reconoció a la representación de los trabajadores el derecho a conocer los parámetros de los algoritmos que afectan a las condiciones de trabajo.
+  </p>
+  <p>
+    La solución judicial tiene un límite: hay que litigar caso por caso. La solución española, una presunción legal, inspiró el siguiente paso, que fue europeo.
+  </p>
+
+  <h2 id="presuncion">5. La respuesta europea: una presunción de laboralidad</h2>
+
+  <p>
+    Litigar caso por caso es lento y costoso, y la carga de probar la subordinación suele recaer en el trabajador, que no tiene acceso a cómo funciona el algoritmo. Por eso, en diciembre de 2021 la Comisión Europea presentó una propuesta de directiva relativa a la mejora de las condiciones laborales en el trabajo en plataformas. Su pieza central era una <em>presunción legal de relación laboral</em>: si la plataforma controla la ejecución del trabajo, se presume que hay un contrato de trabajo.
+  </p>
+  <p>
+    La propuesta no dejaba la idea de «control» en abstracto. Enumeraba cinco criterios y bastaba con que se cumplieran al menos dos para activar la presunción. La presunción era refutable: la plataforma podía destruirla, pero era ella quien debía probar que no existía relación laboral. La carga de la prueba se invertía.
+  </p>
+  <p>
+    El simulador reproduce la regla de la propuesta de 2021. Marque los criterios que se cumplen en el caso de Lucía, o en otra relación concreta, y observe cuándo se activa la presunción. Fíjese en que no importa <em>cuáles</em> se cumplan, sino <em>cuántos</em>.
+  </p>
+
+  <h3 id="simulador">Simulador: ¿se activa la presunción?</h3>
+
+  <div class="sim" id="sim">
+    <div class="resultado" aria-live="polite">
+      <span class="cifra" id="cifra">0<small> de 5</small></span>
+      <span>
+        <span class="veredicto" id="veredicto">—</span><br>
+        <span class="consecuencia" id="consecuencia">—</span>
+      </span>
+    </div>
+
+    <div class="medidor" role="img" id="medidor" aria-label="Criterios cumplidos">
+      <div class="celdas">
+        <div class="celda" id="c-0">1</div>
+        <div class="celda" id="c-1">2</div>
+        <div class="celda" id="c-2">3</div>
+        <div class="celda" id="c-3">4</div>
+        <div class="celda" id="c-4">5</div>
+      </div>
+      <div class="umbral"></div>
+    </div>
+    <p class="umbral-txt">Umbral: 2 criterios</p>
+
+    <div class="criterios">
+      <label class="criterio">
+        <input type="checkbox" value="a">
+        <b><span class="letra">a)</span> Determina la remuneración</b>
+        <small>Fija efectivamente el nivel de la retribución o le pone un límite máximo.</small>
+      </label>
+      <label class="criterio">
+        <input type="checkbox" value="b">
+        <b><span class="letra">b)</span> Impone reglas vinculantes</b>
+        <small>Sobre la apariencia, el trato con el cliente o la forma de ejecutar el trabajo.</small>
+      </label>
+      <label class="criterio">
+        <input type="checkbox" value="c">
+        <b><span class="letra">c)</span> Supervisa el trabajo</b>
+        <small>Controla la ejecución o verifica la calidad de los resultados, también por medios electrónicos.</small>
+      </label>
+      <label class="criterio">
+        <input type="checkbox" value="d">
+        <b><span class="letra">d)</span> Restringe la libertad de organizarse</b>
+        <small>Limita, incluso con sanciones, la elección del horario o de las ausencias, la posibilidad de aceptar o rechazar tareas, o de recurrir a sustitutos.</small>
+      </label>
+      <label class="criterio">
+        <input type="checkbox" value="e">
+        <b><span class="letra">e)</span> Impide trabajar para otros</b>
+        <small>Restringe efectivamente la posibilidad de formar una clientela propia o de trabajar para terceros.</small>
+      </label>
+    </div>
+
+    <div class="botones">
+      <button type="button" id="esc-a">Escenario A: rider de plataforma</button>
+      <button type="button" id="esc-b">Escenario B: diseñador freelance en un marketplace</button>
+      <button type="button" class="secundario" id="reset">Restablecer</button>
+    </div>
+
+    <p class="aviso">
+      Los criterios están parafraseados de la propuesta de la Comisión Europea, COM(2021) 762, artículo 4. No corresponden al texto finalmente aprobado.
+    </p>
+  </div>
+
+  <h2 id="cierre">6. Lo que quedó en 2024</h2>
+
+  <p>
+    La lista de cinco criterios no sobrevivió a la negociación entre el Parlamento Europeo y el Consejo. La Directiva (UE) 2024/2831, aprobada en octubre de 2024, mantiene la presunción de relación laboral y la inversión de la carga de la prueba, pero ya no dice qué hechos la activan: la remite a los hechos que indiquen control y dirección, según el derecho, los convenios colectivos y la práctica de cada Estado, y teniendo en cuenta la jurisprudencia del Tribunal de Justicia de la Unión Europea.
+  </p>
+  <p>
+    Se ganó flexibilidad para los Estados y se perdió la regla común y previsible que el simulador permite probar. Los Estados miembros tienen hasta diciembre de 2026 para trasponer la Directiva.
+  </p>
+
+  <h2 id="preguntas">7. Preguntas para discutir</h2>
+  <ol>
+    <li>En el escenario B solo se cumple la supervisión de calidad (las valoraciones de los clientes). ¿Basta un sistema de puntuaciones para hablar de control? ¿Qué pasaría si la puntuación también decidiera el acceso a nuevos encargos?</li>
+    <li>La regla de «dos de cinco» es mecánica: da igual cuáles se cumplan. ¿Es una virtud, porque da seguridad jurídica, o un defecto, porque ignora que algunos indicios pesan más que otros? ¿Por qué cree que la lista no sobrevivió a la negociación?</li>
+    <li>En el Perú ya existe una presunción general de laboralidad para toda prestación personal, remunerada y subordinada, y rige la primacía de la realidad. ¿Aportaría algo una presunción específica para plataformas, con criterios como estos? ¿Quién debería cargar con la prueba?</li>
+    <li>Vuelva al caso de Lucía. Con lo visto en la clase, ¿la calificaría como trabajadora? ¿Qué hechos de su relación serían decisivos?</li>
+  </ol>
+
+  <h2 id="lecturas">8. Lecturas</h2>
+
+  <h3>Obligatorias</h3>
+  <ol class="lecturas">
+    <li>
+      Comisión Europea (2021). <em>Propuesta de Directiva del Parlamento Europeo y del Consejo relativa a la mejora de las condiciones laborales en el trabajo en plataformas</em>, COM(2021) 762 final, 9 de diciembre de 2021.
+      <span class="detalle">Leer la exposición de motivos y los artículos 4 y 5 (presunción y refutación).</span>
+      <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52021PC0762">EUR-Lex</a>
+    </li>
+    <li>
+      Tribunal Supremo de España, Sala de lo Social (Pleno). Sentencia 805/2020, de 25 de septiembre de 2020, recurso 4746/2019 (caso Glovo).
+      <span class="detalle">Leer los fundamentos de derecho sobre los indicios de dependencia y ajenidad. Disponible en el buscador del CENDOJ (poderjudicial.es).</span>
+    </li>
+  </ol>
+
+  <h3>Complementarias</h3>
+  <ol class="lecturas" start="3">
+    <li>
+      Directiva (UE) 2024/2831 del Parlamento Europeo y del Consejo, de 23 de octubre de 2024, relativa a la mejora de las condiciones laborales en el trabajo en plataformas.
+      <span class="detalle">Comparar su artículo 5 con el artículo 4 de la propuesta.</span>
+      <a href="https://eur-lex.europa.eu/eli/dir/2024/2831/oj">EUR-Lex</a>
+    </li>
+    <li>
+      Ley 12/2021, de 28 de septiembre, por la que se modifica el texto refundido de la Ley del Estatuto de los Trabajadores para garantizar los derechos laborales de las personas dedicadas al reparto en el ámbito de plataformas digitales («Ley Rider»).
+      <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-15767">BOE</a>
+    </li>
+    <li>
+      Dagnino Varas, F. E. (2025). «La transformación de la subordinación jurídica ante el desarrollo tecnológico. El caso de los riders en España». Ponencia en el XIII Congreso Regional Americano de Derecho del Trabajo y de la Seguridad Social, Montevideo.
+      <a href="https://revistas.fcu.edu.uy/index.php/cradtss/es/article/view/5942">Revista</a>
+    </li>
+  </ol>
+
+  <footer>Ernesto Dagnino Varas · Políticas Laborales, Escuela de Posgrado, PUCP</footer>
+
+</main>
+
+<script>
+(function () {
+  var UMBRAL = 2;
+  var INICIAL = [];
+  var ESC_A = ["a", "c", "d"];
+  var ESC_B = ["c"];
+
+  var cajas = Array.prototype.slice.call(document.querySelectorAll(".criterio input"));
+  var celdas = [0, 1, 2, 3, 4].map(function (i) { return document.getElementById("c-" + i); });
+  var cifra = document.getElementById("cifra");
+  var veredicto = document.getElementById("veredicto");
+  var consecuencia = document.getElementById("consecuencia");
+  var medidor = document.getElementById("medidor");
+
+  cajas.forEach(function (c) { c.addEventListener("change", actualizar); });
+
+  function actualizar() {
+    var marcados = cajas.filter(function (c) { return c.checked; });
+    var n = marcados.length;
+
+    cajas.forEach(function (c) { c.closest(".criterio").classList.toggle("on", c.checked); });
+    celdas.forEach(function (el, i) { el.classList.toggle("on", i < n); });
+
+    cifra.innerHTML = n + "<small> de 5</small>";
+    var activa = n >= UMBRAL;
+    var color = activa ? "var(--lab)" : "var(--aut)";
+    veredicto.textContent = activa ? "Se presume relación laboral" : "No se activa la presunción";
+    consecuencia.textContent = activa
+      ? "La plataforma debe probar que no hay relación laboral."
+      : (n === 0
+          ? "El trabajador puede intentar probar la subordinación por las vías ordinarias."
+          : "Falta " + (UMBRAL - n) + " criterio. La prueba de la subordinación sigue a cargo del trabajador.");
+    cifra.style.color = color;
+    veredicto.style.color = color;
+    medidor.setAttribute("aria-label", n + " de 5 criterios cumplidos. " + veredicto.textContent + ".");
+  }
+
+  function fijar(lista) {
+    cajas.forEach(function (c) { c.checked = lista.indexOf(c.value) !== -1; });
+    actualizar();
+  }
+
+  document.getElementById("esc-a").addEventListener("click", function () { fijar(ESC_A); });
+  document.getElementById("esc-b").addEventListener("click", function () { fijar(ESC_B); });
+  document.getElementById("reset").addEventListener("click", function () { fijar(INICIAL); });
+
+  actualizar();
+})();
+</script>
+</body>
+</html>
